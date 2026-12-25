@@ -34,5 +34,5 @@ Every post originates in Uzbek at `src/content/blog/<slug>.md`. Translations liv
 2. Run `pnpm build` and confirm:
    - `/blog/<slug>`, `/en/blog/<slug>`, and `/ru/blog/<slug>` all prerender.
    - `/og/en/<slug>.png` and `/og/ru/<slug>.png` are generated; open the Russian OG image to verify Cyrillic glyphs render cleanly with Jost.
-   - `dist/client/sitemap-0.xml` pairs all three URLs with `hreflang="uz"`, `"en"`, `"ru"`, and `"x-default"`.
+   - `dist/client/sitemap.xml` pairs all three URLs with `hreflang="uz"`, `"en"`, `"ru"`, and `"x-default"`.
 3. Verify the language menu switches cleanly between all three versions.

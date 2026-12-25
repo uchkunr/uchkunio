@@ -14,7 +14,7 @@ Use this runbook after changing SEO-related files (`astro.config.mjs`, `src/conf
 
 Run `pnpm build` and check `dist/client/`:
 
-- **Sitemap (`dist/client/sitemap-0.xml`):**
+- **Sitemap (`dist/client/sitemap.xml`):**
   - Every URL omits trailing slashes (except `https://uchkun.io/`).
   - Every `<url>` includes `<lastmod>` (post frontmatter `date` for posts, latest post date for `/` and `/blog`).
   - Multilingual posts list `hreflang="uz"`, `"en"`, `"ru"`, AND `"x-default"` (pointing to Uzbek).
@@ -36,8 +36,7 @@ curl.exe -sI https://uchkun.io
 curl.exe -sI https://www.uchkun.io          # expect 308 -> https://uchkun.io/
 curl.exe -sI https://uchkun.io/blog/        # expect 308 -> /blog
 curl.exe -sL https://uchkun.io/robots.txt
-curl.exe -sL https://uchkun.io/sitemap-index.xml
-curl.exe -sL https://uchkun.io/sitemap-0.xml
+curl.exe -sL https://uchkun.io/sitemap.xml
 curl.exe -sL https://uchkun.io/rss.xml
 ```
 
@@ -55,6 +54,6 @@ Verify search-engine ownership files still return 200 OK (do not delete without 
 ## 4. External search console steps (manual)
 
 After deploying SEO changes:
-1. Submit `https://uchkun.io/sitemap-index.xml` in Google Search Console and Yandex Webmaster.
+1. Submit `https://uchkun.io/sitemap.xml` in Google Search Console and Yandex Webmaster.
 2. Run URL Inspection and Request Indexing on `/`, `/blog`, and new/updated post URLs.
 3. Confirm which Google verification file matches the active Search Console property before removing any duplicate file.

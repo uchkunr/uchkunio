@@ -102,7 +102,7 @@ Then inspect in a browser (via `pnpm dev` and stop afterward with `pnpm astro de
 - All three languages render, sketches load and animate, and dark mode inverts sketches cleanly.
 - Language menu switches between `O'zbekcha`, `English`, and `Русский`.
 - `dist/client/og/ru/<slug>.png` renders Cyrillic cleanly (no tofu boxes).
-- `dist/client/sitemap-0.xml` lists all three URLs with `x-default` and matching `<lastmod>`.
+- `dist/client/sitemap.xml` lists all three URLs with `x-default` and matching `<lastmod>`.
 - `dist/client/rss.xml` includes the Uzbek original with no trailing slash.
 
 ### 7. Commit

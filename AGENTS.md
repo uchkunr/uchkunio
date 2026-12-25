@@ -66,7 +66,7 @@ Use the matching skill in `.agents/skills/` before starting multi-step tasks:
 | `/og/[...slug].png` | `src/pages/og/[...slug].png.ts` | 1200x630 OG image per post and language (`/og/<slug>.png`, `/og/en/<slug>.png`, `/og/ru/<slug>.png`) |
 | `/rss.xml` | `src/pages/rss.xml.ts` | Uzbek RSS 2.0 feed (`trailingSlash: false`, `atom:link`, `<language>uz</language>`, categories) |
 | `/404` | `src/pages/404.astro` | Not found page (`noindex, follow`) |
-| `/sitemap-index.xml` | `@astrojs/sitemap` | Built into `dist/client/` (not available in dev); emits `<lastmod>`, `uz`/`en`/`ru`/`x-default`, excludes `/blog/tags/` |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Single sitemap with `<lastmod>`, `uz`/`en`/`ru`/`x-default`, excludes `/blog/tags/` and `/404` |
 
 **Client runtime.** `src/layouts/BaseLayout.astro` mounts `<ClientRouter />` (View Transitions), and one bundled `<script>` in that file owns every site-wide behavior: theme toggling, scroll-aware header/progress line, gliding list highlight (`[data-list]`/`[data-row]`), TOC rail active state, language menu close handling, back-to-top button, title sprout easter egg, code block wrapper/copy button, table wrapper, and reduced-motion video pausing.
 
@@ -132,7 +132,7 @@ cover: "https://..."                # optional, hero image & BlogPosting.image
 ## SEO invariants
 
 - **One URL per page (`trailingSlash: "never"`).** Internal links, canonicals, `hreflang`, RSS (`trailingSlash: false`), and sitemap omit trailing slashes; only root uses `https://uchkun.io/`. Vercel 308-redirects `/path/` to `/path`.
-- **Sitemap and HTML `hreflang` must match.** Both emit `uz`, `en`, `ru`, and `x-default` (pointing to Uzbek). `astro.config.mjs` populates `<lastmod>` from post frontmatter dates and excludes `/blog/tags/`.
+- **Sitemap and HTML `hreflang` must match.** Both emit `uz`, `en`, `ru`, and `x-default` (pointing to Uzbek). `src/pages/sitemap.xml.ts` is the only sitemap endpoint; it emits `<lastmod>` from post frontmatter dates and excludes `/blog/tags/` and `/404`.
 - **JSON-LD entity graph.** `index.astro` defines `#person` and `#website`; `blog/index.astro` emits `Blog`; `PostLayout.astro` emits `BlogPosting` (`@id`, `url`, `image`, `datePublished`, `dateModified`, `wordCount`, `inLanguage`, `#person` refs); `Breadcrumbs.astro` emits `BreadcrumbList`.
 - **Robots policy.** `SEOHead.astro` defaults to `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`. `404.astro` and tag pages with fewer than 3 posts set `noindex, follow`.
 - **Verification files.** Do not remove `public/google6d395aa1c68dc258.html`, `public/googlef45bf3a82dad87ac.html`, `public/yandex_4acfeedc1181fcca.html`, or the verification `<meta>` tags in `SEOHead.astro` unless the owner confirms which property is active.
