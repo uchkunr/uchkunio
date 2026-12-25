@@ -18,7 +18,11 @@ export async function getStaticPaths() {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout title={`Tagged ${tag}`} description={`Posts tagged "${tag}".`}>
+<BaseLayout
+  title={`Tagged ${tag}`}
+  description={`Backend engineering posts tagged "${tag}" by Uchkun Rakhimov.`}
+  robots={posts.length < 3 ? "noindex, follow" : undefined}
+>
   <Breadcrumbs items={[{ name: "Writing", href: "/blog" }, { name: tag, href: `/blog/tags/${tag}` }]} />
 
   <div class="mx-auto max-w-[40rem] px-6 pt-12 pb-20 sm:pt-20">

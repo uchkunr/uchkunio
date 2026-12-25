@@ -11,12 +11,15 @@ const posts = (await getPosts()).slice(0, 4);
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE.url}/#person`,
   name: SITE.name,
   alternateName: ["uchkunio", "uchkunr", "Uchkun I/O"],
   url: SITE.url,
+  image: "https://avatars.githubusercontent.com/u/105480357?v=4&s=460",
   jobTitle: "Backend Engineer",
   description: SITE.description,
   email: "uchkunrakhimov@gmail.com",
+  homeLocation: { "@type": "Place", name: "Tashkent, Uzbekistan" },
   knowsAbout: [
     "Node.js", "TypeScript", "NestJS", "Express.js", "Fastify",
     "PostgreSQL", "MongoDB", "Redis", "GraphQL",
@@ -29,15 +32,18 @@ const personSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
   name: "Uchkun I/O",
   alternateName: "uchkun.io",
-  url: SITE.url,
+  url: new URL("/", SITE.url).href,
   description: SITE.description,
-  author: { "@type": "Person", name: SITE.name },
+  inLanguage: ["uz", "en", "ru"],
+  author: { "@id": `${SITE.url}/#person` },
+  publisher: { "@id": `${SITE.url}/#person` },
 };
 ---
 
-<BaseLayout>
+<BaseLayout ogImageAlt="Uchkun Rakhimov, Backend engineer in Tashkent">
   <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 
@@ -45,7 +51,7 @@ const websiteSchema = {
     <header data-reveal style="--i: 0">
       <img
         src="https://avatars.githubusercontent.com/u/105480357?v=4&s=160"
-        alt=""
+        alt={SITE.name}
         width="80"
         height="80"
         class="h-20 w-20 rounded-full ring-1 ring-line"

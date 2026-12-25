@@ -30,16 +30,26 @@ const locale = localeOf(post);
 const translations = await getTranslations(post);
 const original = translations.find((t) => localeOf(t) === DEFAULT_LOCALE) ?? post;
 
+const ogImagePath = `/og/${post.id}.png`;
+const canonicalUrl = new URL(url, SITE.url).href;
+const articleImage = new URL(post.data.cover ?? ogImagePath, SITE.url).href;
+const wordCount = post.body ? post.body.trim().split(/\s+/).filter(Boolean).length : undefined;
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  "@id": `${canonicalUrl}#article`,
   headline: post.data.title,
   description: post.data.excerpt,
+  url: canonicalUrl,
+  image: articleImage,
   datePublished: post.data.date,
+  dateModified: post.data.date,
   inLanguage: locale,
-  author: { "@type": "Person", name: SITE.name, url: SITE.url },
-  publisher: { "@type": "Person", name: SITE.name },
-  mainEntityOfPage: { "@type": "WebPage", "@id": new URL(url, SITE.url).href },
+  ...(wordCount ? { wordCount } : {}),
+  author: { "@type": "Person", "@id": `${SITE.url}/#person`, name: SITE.name, url: SITE.url },
+  publisher: { "@type": "Person", "@id": `${SITE.url}/#person`, name: SITE.name, url: SITE.url },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
   keywords: post.data.tags.join(", "),
 };
 ---
@@ -47,7 +57,8 @@ const articleSchema = {
 <BaseLayout
   title={post.data.title}
   description={post.data.excerpt}
-  ogImage={`/og/${post.id}.png`}
+  ogImage={ogImagePath}
+  ogImageAlt={post.data.title}
   ogLocale={OG_LOCALES[locale]}
   ogLocaleAlternates={translations.filter((t) => t.id !== post.id).map((t) => OG_LOCALES[localeOf(t)])}
   lang={locale}
@@ -57,6 +68,7 @@ const articleSchema = {
   ]}
   type="article"
   publishedDate={post.data.date}
+  modifiedDate={post.data.date}
   tags={post.data.tags}
   headerTitle={post.data.title}
 >

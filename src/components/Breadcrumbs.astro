@@ -16,7 +16,7 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", SITE.url).href },
     ...items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 2,

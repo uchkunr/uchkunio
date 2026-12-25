@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Uchkun Rakhimov",
-  title: "Uchkun Rakhimov",
+  title: "Uchkun Rakhimov | Backend Engineer",
   titleTemplate: "%s | uchkun.io",
   description:
     "Backend Engineer specializing in scalable distributed systems. 4+ years building with Node.js, TypeScript, NestJS, PostgreSQL, and cloud infrastructure.",
