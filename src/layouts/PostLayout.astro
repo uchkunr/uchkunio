@@ -73,7 +73,7 @@ const articleSchema = {
   headerTitle={post.data.title}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <Breadcrumbs items={[{ name: "Writing", href: "/blog" }, { name: post.data.title, href: url }]} />
+  <Breadcrumbs items={[{ name: "Blog", href: "/blog" }, { name: post.data.title, href: url }]} />
 
   <div class="mx-auto max-w-[40rem] px-6 pt-10 pb-20 sm:pt-16">
     <article data-article>
@@ -82,7 +82,7 @@ const articleSchema = {
       <div class="relative z-10 flex items-center justify-between gap-4" data-reveal style="--i: 0">
         <a href="/blog" class="quiet inline-flex items-center gap-1.5 text-sm">
           <ArrowLeft size={14} stroke-width={1.75} aria-hidden="true" />
-          Writing
+          Blog
         </a>
         {translations.length > 1 && <LanguageMenu post={post} translations={translations} />}
       </div>

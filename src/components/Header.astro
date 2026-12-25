@@ -18,7 +18,7 @@ const onWriting = Astro.url.pathname.startsWith("/blog");
     </div>
 
     <nav class="flex items-center gap-1" aria-label="Primary">
-      <a href="/blog" class="nav-link" aria-current={onWriting ? "page" : undefined}>Writing</a>
+      <a href="/blog" class="nav-link" aria-current={onWriting ? "page" : undefined}>Blog</a>
       <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode">
         <Sun class="sun" size={20} stroke-width={1.75} aria-hidden="true" />
         <Moon class="moon" size={20} stroke-width={1.75} aria-hidden="true" />

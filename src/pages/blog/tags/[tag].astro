@@ -23,12 +23,12 @@ const { tag, posts } = Astro.props;
   description={`Backend engineering posts tagged "${tag}" by Uchkun Rakhimov.`}
   robots={posts.length < 3 ? "noindex, follow" : undefined}
 >
-  <Breadcrumbs items={[{ name: "Writing", href: "/blog" }, { name: tag, href: `/blog/tags/${tag}` }]} />
+  <Breadcrumbs items={[{ name: "Blog", href: "/blog" }, { name: tag, href: `/blog/tags/${tag}` }]} />
 
   <div class="mx-auto max-w-[40rem] px-6 pt-12 pb-20 sm:pt-20">
     <a href="/blog" class="quiet inline-flex items-center gap-1.5 text-sm" data-reveal style="--i: 0">
       <ArrowLeft size={14} stroke-width={1.75} aria-hidden="true" />
-      Writing
+      Blog
     </a>
 
     <header class="mt-8 flex items-baseline justify-between" data-reveal style="--i: 1">
